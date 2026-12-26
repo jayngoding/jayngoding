@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Printer } from "lucide-react";
+import { ArrowLeft, Download, Printer } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "../components/LanguageProvider";
 import LanguageToggle from "../components/LanguageToggle";
@@ -16,8 +16,9 @@ import {
 const copy = {
   en: {
     back: "Back to Portfolio",
-    print: "Print / Save PDF",
-    hint: "A4 Preview (210 × 297 mm) · ATS-friendly · 1 page",
+    download: "Download PDF",
+    print: "Print",
+    hint: "A4 Preview (210 × 297 mm) · ATS-friendly · Direct PDF download",
     sections: {
       summary: "Summary",
       experience: "Work Experience",
@@ -38,8 +39,9 @@ const copy = {
   },
   id: {
     back: "Kembali ke Portfolio",
-    print: "Cetak / Simpan PDF",
-    hint: "Preview A4 (210 × 297 mm) · Ramah ATS · 1 halaman",
+    download: "Unduh PDF",
+    print: "Cetak",
+    hint: "Preview A4 (210 × 297 mm) · Ramah ATS · Unduh PDF langsung",
     sections: {
       summary: "Ringkasan Profesional",
       experience: "Pengalaman Kerja",
@@ -88,13 +90,22 @@ export default function CvClient() {
             <span className="sm:hidden">Back</span>
           </Link>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <LanguageToggle />
+
+            <a
+              href={`/api/cv?lang=${lang}`}
+              download={`Aldi-Jaya-Mulyana-CV-${lang.toUpperCase()}.pdf`}
+              className="inline-flex items-center gap-1.5 rounded-md bg-zinc-900 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
+            >
+              <Download size={13} />
+              {t.download}
+            </a>
 
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 rounded-md bg-zinc-900 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
+              className="hidden items-center gap-1.5 rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 sm:inline-flex"
             >
               <Printer size={13} />
               {t.print}

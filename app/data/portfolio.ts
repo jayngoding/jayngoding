@@ -160,8 +160,12 @@ export const skills: SkillGroup[] = [
     categoryId: "AI & Otomatisasi",
     items: [
       "LLM API Integration",
-      "Prompt Engineering",
+      "OpenAI API",
+      "Gemini API",
+      "LangChain",
       "RAG",
+      "n8n",
+      "Prompt Engineering",
       "AI Workflow Automation",
       "AI-Assisted Development",
     ],
