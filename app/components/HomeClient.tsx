@@ -34,7 +34,7 @@ const ui = {
     languages: profile.languages,
     highlights: [
       { value: "3+ yrs", label: "Software development" },
-      { value: "6 live", label: "Production systems" },
+      { value: `${projects.length} live`, label: "Production systems" },
       { value: "Go · Rust · Laravel", label: "Core backend stack" },
       { value: "4.00 / 4.00", label: "GPA (B.S. & A.S.)" },
     ],
@@ -73,7 +73,7 @@ const ui = {
     languages: profile.languagesId,
     highlights: [
       { value: "3+ thn", label: "Pengembangan software" },
-      { value: "6 aktif", label: "Sistem produksi" },
+      { value: `${projects.length} aktif`, label: "Sistem produksi" },
       { value: "Go · Rust · Laravel", label: "Stack backend utama" },
       { value: "4.00 / 4.00", label: "IPK (S1 & D3)" },
     ],

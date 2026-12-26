@@ -230,6 +230,42 @@ export const projects: ProjectItem[] = [
       "Platform absensi online, pencatatan proyek, dan pemantauan kerja karyawan untuk perusahaan.",
     stack: ["CodeIgniter 4", "PHP", "Bootstrap", "MySQL"],
   },
+  {
+    name: "Green Generation Kudus",
+    category: "Organization · Admin Portal",
+    categoryId: "Organisasi · Portal Admin",
+    url: "https://admin.greengenerationkudus.or.id/login",
+    host: "admin.greengenerationkudus.or.id",
+    description:
+      "Administrative portal for Green Generation Kudus supporting organization data management and operational workflows.",
+    descriptionId:
+      "Portal administrasi untuk Green Generation Kudus guna mendukung pengelolaan data organisasi dan alur operasional.",
+    stack: ["Laravel", "Filament", "PHP", "MySQL"],
+  },
+  {
+    name: "RDS TMS",
+    category: "Enterprise · Management System",
+    categoryId: "Enterprise · Sistem Manajemen",
+    url: "https://tms.rds-indonesia.com/login",
+    host: "tms.rds-indonesia.com",
+    description:
+      "Internal management system (TMS) for RDS Indonesia supporting operational tracking and administration workflows.",
+    descriptionId:
+      "Sistem manajemen internal (TMS) untuk RDS Indonesia guna mendukung pemantauan operasional dan administrasi.",
+    stack: ["Laravel", "Filament", "PHP", "MySQL"],
+  },
+  {
+    name: "AJL Logistik Indonesia",
+    category: "Logistics · Company Portal",
+    categoryId: "Logistik · Portal Perusahaan",
+    url: "https://ajllogistik.com/",
+    host: "ajllogistik.com",
+    description:
+      "Corporate logistics platform for PT. AJL Logistik Indonesia covering supply chain, cargo services, WMS warehousing, and live TMS tracking.",
+    descriptionId:
+      "Platform logistik PT. AJL Logistik Indonesia yang mencakup layanan rantai pasok, pengiriman kargo, pergudangan WMS, dan pelacakan TMS live.",
+    stack: ["Web Platform", "REST API", "TMS Integration"],
+  },
 ];
 
 export const experiences: ExperienceItem[] = [

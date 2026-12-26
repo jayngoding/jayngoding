@@ -170,11 +170,11 @@ export default function CvClient() {
           </section>
 
           {/* WORK EXPERIENCE */}
-          <section className="cv-section mt-3.5">
+          <section className="cv-section mt-2.5">
             <h2 className="border-b border-zinc-400 pb-0.5 text-[9.5px] font-bold uppercase tracking-[0.12em] text-zinc-950">
               {t.sections.experience}
             </h2>
-            <div className="mt-1.5 space-y-2.5">
+            <div className="mt-1 space-y-1.5">
               {experiences.map((exp) => (
                 <div
                   key={`${exp.company}-${exp.role}-${exp.period}`}
@@ -215,15 +215,15 @@ export default function CvClient() {
           </section>
 
           {/* SELECTED PROJECTS */}
-          <section className="cv-section mt-3.5">
+          <section className="cv-section mt-2.5">
             <h2 className="border-b border-zinc-400 pb-0.5 text-[9.5px] font-bold uppercase tracking-[0.12em] text-zinc-950">
               {t.sections.projects}
             </h2>
-            <div className="mt-1.5 space-y-1.5">
+            <div className="mt-1 space-y-1">
               {projects.map((project) => (
                 <div
                   key={project.name}
-                  className="cv-item text-[9.5px] leading-[1.36]"
+                  className="cv-item text-[9.2px] leading-[1.3]"
                 >
                   <div className="flex items-baseline justify-between gap-x-3">
                     <h3 className="font-bold text-zinc-950">
@@ -253,7 +253,7 @@ export default function CvClient() {
           </section>
 
           {/* EDUCATION */}
-          <section className="cv-section mt-3.5">
+          <section className="cv-section mt-2.5">
             <h2 className="border-b border-zinc-400 pb-0.5 text-[9.5px] font-bold uppercase tracking-[0.12em] text-zinc-950">
               {t.sections.education}
             </h2>
@@ -281,7 +281,7 @@ export default function CvClient() {
           </section>
 
           {/* AWARDS */}
-          <section className="cv-section mt-3.5">
+          <section className="cv-section mt-2.5">
             <h2 className="border-b border-zinc-400 pb-0.5 text-[9.5px] font-bold uppercase tracking-[0.12em] text-zinc-950">
               {t.sections.awards}
             </h2>
@@ -302,7 +302,7 @@ export default function CvClient() {
           </section>
 
           {/* SKILLS & LANGUAGES */}
-          <section className="cv-section mt-3.5">
+          <section className="cv-section mt-2.5">
             <h2 className="border-b border-zinc-400 pb-0.5 text-[9.5px] font-bold uppercase tracking-[0.12em] text-zinc-950">
               {t.sections.skills}
             </h2>
