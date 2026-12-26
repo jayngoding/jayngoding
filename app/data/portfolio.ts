@@ -86,7 +86,7 @@ export const profile: Profile = {
   name: "Aldi Jaya Mulyana",
   username: "jayngoding",
   role: "Software Engineer",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://jayngoding.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://jayngoding.vercel.app",
   location: "South Jakarta, Indonesia",
   timezone: "UTC+7 (WIB)",
   workPreference: "Remote · Hybrid · Full-time",
