@@ -1,21 +1,43 @@
 "use client";
 
 import Link from "next/link";
+import { useLanguage } from "./LanguageProvider";
+import LanguageToggle from "./LanguageToggle";
 import ThemeToggle from "./ThemeToggle";
 
-const links = [
-  { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
-  { label: "Stack", href: "#stack" },
-  { label: "Contact", href: "#contact" },
-];
+const navLabels = {
+  en: {
+    work: "Work",
+    experience: "Experience",
+    stack: "Stack",
+    contact: "Contact",
+    cv: "Resume / CV",
+  },
+  id: {
+    work: "Proyek",
+    experience: "Pengalaman",
+    stack: "Stack",
+    contact: "Kontak",
+    cv: "CV ATS",
+  },
+} as const;
 
 export default function Navbar() {
+  const { lang } = useLanguage();
+  const t = navLabels[lang];
+
+  const links = [
+    { label: t.work, href: "#work" },
+    { label: t.experience, href: "#experience" },
+    { label: t.stack, href: "#stack" },
+    { label: t.contact, href: "#contact" },
+  ];
+
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-[#fafaf9]/90 backdrop-blur-md dark:border-zinc-800/80 dark:bg-[#0e0e10]/90">
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6"
+        className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6"
       >
         <Link
           href="/"
@@ -48,8 +70,8 @@ export default function Navbar() {
           <span>jayngoding</span>
         </Link>
 
-        <div className="flex items-center gap-3 sm:gap-5">
-          <div className="hidden items-center gap-5 sm:flex">
+        <div className="flex items-center gap-2 sm:gap-4">
+          <div className="hidden items-center gap-5 md:flex">
             {links.map((item) => (
               <a
                 key={item.href}
@@ -63,10 +85,12 @@ export default function Navbar() {
 
           <Link
             href="/cv"
-            className="inline-flex items-center rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-900 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+            className="hidden items-center rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-900 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 sm:inline-flex"
           >
-            Resume / CV
+            {t.cv}
           </Link>
+
+          <LanguageToggle />
           <ThemeToggle />
         </div>
       </nav>

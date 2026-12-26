@@ -63,6 +63,25 @@ export interface EducationItem {
   gpa: string;
 }
 
+export interface AwardItem {
+  title: string;
+  titleId: string;
+  issuer: string;
+  issuerId: string;
+  date: string;
+  dateId: string;
+  detail: string;
+  detailId: string;
+  url?: string;
+  source?: string;
+}
+
+export interface PressItem {
+  title: string;
+  publication: string;
+  url: string;
+}
+
 export const profile: Profile = {
   name: "Aldi Jaya Mulyana",
   username: "jayngoding",
@@ -314,5 +333,51 @@ export const educations: EducationItem[] = [
     period: "Sep 2021 – Aug 2024",
     periodId: "Sep 2021 – Agu 2024",
     gpa: "4.00",
+  },
+];
+
+export const awards: AwardItem[] = [
+  {
+    title: "Best Graduate (Wisudawan Terbaik)",
+    titleId: "Wisudawan Terbaik",
+    issuer: "Universitas Bina Sarana Informatika",
+    issuerId: "Universitas Bina Sarana Informatika",
+    date: "Dec 2024",
+    dateId: "Des 2024",
+    detail:
+      "18th Graduation Ceremony · D3 Information Systems, Tasikmalaya Campus (GPA 4.00/4.00).",
+    detailId:
+      "Wisuda ke-18 · Program Studi Sistem Informasi (D3), Kampus Kota Tasikmalaya (IPK 4.00/4.00).",
+    url: "https://news.bsi.ac.id/berita/aldi-jaya-mulyana-wisudawan-ubsi-yang-sukses-jadi-fullstack-developer-dan-koordinator-kampus-mengajar/",
+    source: "BSI News",
+  },
+  {
+    title: "Best Performance Mentee — Magang Merdeka",
+    titleId: "Best Performance Mentee — Magang Merdeka",
+    issuer: "Kampus Merdeka (MSIB)",
+    issuerId: "Kampus Merdeka (MSIB)",
+    date: "2024",
+    dateId: "2024",
+    detail:
+      "Recognized for performance during the independent internship program, covered by Republika.",
+    detailId:
+      "Penghargaan atas kinerja terbaik selama program Magang Merdeka, diliput oleh Republika.",
+    url: "https://news.republika.co.id/berita/s7umrx423/mahasiswa-universitas-bsi-raih-penghargaan-best-performance-mentee-magang-merdeka",
+    source: "Republika",
+  },
+];
+
+export const press: PressItem[] = [
+  {
+    title:
+      "Aldi Jaya Mulyana Wisudawan UBSI yang Sukses Jadi Fullstack Developer dan Koordinator Kampus Mengajar",
+    publication: "BSI News",
+    url: "https://news.bsi.ac.id/berita/aldi-jaya-mulyana-wisudawan-ubsi-yang-sukses-jadi-fullstack-developer-dan-koordinator-kampus-mengajar/",
+  },
+  {
+    title:
+      "Mahasiswa Universitas BSI Raih Penghargaan Best Performance Mentee Magang Merdeka",
+    publication: "Republika",
+    url: "https://news.republika.co.id/berita/s7umrx423/mahasiswa-universitas-bsi-raih-penghargaan-best-performance-mentee-magang-merdeka",
   },
 ];

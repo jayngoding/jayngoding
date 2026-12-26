@@ -60,7 +60,26 @@ a {
 /* Clean A4 ATS print styles */
 @page {
   size: A4;
-  margin: 12mm 14mm;
+  margin: 10mm 13mm;
+}
+
+.cv-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 10mm 13mm;
+  position: relative;
+}
+
+@media screen {
+  .cv-sheet::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 297mm;
+    border-top: 1px dashed rgba(24, 24, 27, 0.2);
+    pointer-events: none;
+  }
 }
 
 @media print {
@@ -68,9 +87,13 @@ a {
   body {
     background: #ffffff !important;
     color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .cv-sheet {
+    width: auto !important;
+    min-height: auto !important;
     max-width: none !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -78,5 +101,11 @@ a {
     box-shadow: none !important;
     border-radius: 0 !important;
     background: #ffffff !important;
+  }
+
+  .cv-section,
+  .cv-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }

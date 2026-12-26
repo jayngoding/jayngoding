@@ -2,8 +2,10 @@
 
 import { ArrowLeft, Printer } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useLanguage } from "../components/LanguageProvider";
+import LanguageToggle from "../components/LanguageToggle";
 import {
+  awards,
   educations,
   experiences,
   profile,
@@ -11,18 +13,17 @@ import {
   skills,
 } from "../data/portfolio";
 
-type Lang = "en" | "id";
-
 const copy = {
   en: {
     back: "Back to Portfolio",
     print: "Print / Save PDF",
-    hint: "ATS-friendly · 1-page A4 · Switch language before printing",
+    hint: "A4 Preview (210 × 297 mm) · ATS-friendly · 1 page",
     sections: {
       summary: "Summary",
       experience: "Work Experience",
       projects: "Selected Projects",
       education: "Education",
+      awards: "Honors & Awards",
       skills: "Technical Skills",
       languages: "Languages",
     },
@@ -38,12 +39,13 @@ const copy = {
   id: {
     back: "Kembali ke Portfolio",
     print: "Cetak / Simpan PDF",
-    hint: "Ramah ATS · 1 Halaman A4 · Pilih bahasa sebelum cetak",
+    hint: "Preview A4 (210 × 297 mm) · Ramah ATS · 1 halaman",
     sections: {
       summary: "Ringkasan Profesional",
       experience: "Pengalaman Kerja",
       projects: "Proyek Pilihan",
       education: "Pendidikan",
+      awards: "Penghargaan & Prestasi",
       skills: "Keahlian Teknis",
       languages: "Bahasa",
     },
@@ -59,11 +61,21 @@ const copy = {
 } as const;
 
 export default function CvClient() {
-  const [lang, setLang] = useState<Lang>("en");
+  const { lang } = useLanguage();
   const t = copy[lang];
+  const siteHost = profile.siteUrl.replace(/^https?:\/\//, "");
+
+  const handlePrint = () => {
+    const previousTitle = document.title;
+    document.title = `Aldi-Jaya-Mulyana-CV-${lang.toUpperCase()}`;
+    window.print();
+    setTimeout(() => {
+      document.title = previousTitle;
+    }, 300);
+  };
 
   return (
-    <div className="min-h-screen bg-[#f4f4f2] text-zinc-900 dark:bg-[#0e0e10] print:bg-white">
+    <div className="min-h-screen bg-[#e9e9e6] text-zinc-900 dark:bg-[#0b0b0d] print:bg-white">
       {/* Toolbar — hidden when printing */}
       <div className="print:hidden sticky top-0 z-40 border-b border-zinc-200/80 bg-[#fafaf9]/90 backdrop-blur-md dark:border-zinc-800/80 dark:bg-[#0e0e10]/90">
         <div className="mx-auto flex h-14 max-w-[210mm] items-center justify-between gap-3 px-4 sm:px-0">
@@ -77,39 +89,11 @@ export default function CvClient() {
           </Link>
 
           <div className="flex items-center gap-2.5">
-            {/* Language toggle for global (EN) vs Indonesia (ID) HRD */}
-            <div
-              role="group"
-              aria-label="CV Language"
-              className="inline-flex rounded-md border border-zinc-300 bg-white p-0.5 dark:border-zinc-700 dark:bg-zinc-900"
-            >
-              <button
-                type="button"
-                onClick={() => setLang("en")}
-                className={`rounded px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                  lang === "en"
-                    ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950"
-                    : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
-                }`}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => setLang("id")}
-                className={`rounded px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                  lang === "id"
-                    ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950"
-                    : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
-                }`}
-              >
-                ID
-              </button>
-            </div>
+            <LanguageToggle />
 
             <button
               type="button"
-              onClick={() => window.print()}
+              onClick={handlePrint}
               className="inline-flex items-center gap-1.5 rounded-md bg-zinc-900 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
             >
               <Printer size={13} />
@@ -119,22 +103,22 @@ export default function CvClient() {
         </div>
       </div>
 
-      <p className="print:hidden px-4 pt-5 text-center font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+      <p className="print:hidden px-4 pt-4 text-center font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
         {t.hint}
       </p>
 
-      {/* Single-column A4 ATS Resume Sheet */}
-      <main className="px-4 py-6 sm:px-6 sm:py-8 print:p-0">
-        <article className="cv-sheet mx-auto max-w-[210mm] border border-zinc-200 bg-white p-8 text-zinc-900 shadow-sm sm:px-11 sm:py-9">
+      {/* Exact A4 (210mm × 297mm) ATS Resume Sheet */}
+      <main className="overflow-x-auto px-4 py-6 print:overflow-visible print:p-0">
+        <article className="cv-sheet mx-auto bg-white text-zinc-900 shadow-[0_8px_32px_rgba(0,0,0,0.12)] ring-1 ring-zinc-300/80 print:shadow-none print:ring-0">
           {/* HEADER */}
-          <header className="border-b-[1.5px] border-zinc-900 pb-3.5 text-center">
-            <h1 className="text-[22px] font-bold tracking-tight text-zinc-950 sm:text-[24px]">
+          <header className="border-b-[1.5px] border-zinc-900 pb-2.5 text-center">
+            <h1 className="text-[20px] font-bold leading-tight tracking-tight text-zinc-950">
               {profile.name.toUpperCase()}
             </h1>
-            <p className="mt-0.5 text-[12.5px] font-semibold text-zinc-800">
+            <p className="mt-0.5 text-[11px] font-semibold text-zinc-800">
               {profile.role} · {t.availability}
             </p>
-            <p className="mt-1.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[11px] text-zinc-700">
+            <p className="mt-1 flex flex-wrap items-center justify-center gap-x-2 text-[9.5px] text-zinc-700">
               <span>{t.location}</span>
               <span aria-hidden="true">|</span>
               <a
@@ -151,7 +135,7 @@ export default function CvClient() {
                 {profile.whatsappDisplay}
               </a>
             </p>
-            <p className="mt-0.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[11px] text-zinc-700">
+            <p className="mt-0.5 flex flex-wrap items-center justify-center gap-x-2 text-[9.5px] text-zinc-700">
               <a
                 href={profile.linkedin}
                 className="underline decoration-zinc-400 underline-offset-2"
@@ -165,42 +149,54 @@ export default function CvClient() {
               >
                 {profile.githubHandle}
               </a>
+              <span aria-hidden="true">|</span>
+              <a
+                href={profile.siteUrl}
+                className="underline decoration-zinc-400 underline-offset-2"
+              >
+                {siteHost}
+              </a>
             </p>
           </header>
 
           {/* SUMMARY */}
-          <section className="mt-4">
-            <h2 className="border-b border-zinc-400 pb-0.5 text-[11px] font-bold uppercase tracking-[0.12em] text-zinc-950">
+          <section className="cv-section mt-3.5">
+            <h2 className="border-b border-zinc-400 pb-0.5 text-[9.5px] font-bold uppercase tracking-[0.12em] text-zinc-950">
               {t.sections.summary}
             </h2>
-            <p className="mt-1.5 text-[11.5px] leading-[1.45] text-zinc-800">
+            <p className="mt-1 text-[9.75px] leading-[1.38] text-zinc-800">
               {t.summaryText}
             </p>
           </section>
 
           {/* WORK EXPERIENCE */}
-          <section className="mt-4">
-            <h2 className="border-b border-zinc-400 pb-0.5 text-[11px] font-bold uppercase tracking-[0.12em] text-zinc-950">
+          <section className="cv-section mt-3.5">
+            <h2 className="border-b border-zinc-400 pb-0.5 text-[9.5px] font-bold uppercase tracking-[0.12em] text-zinc-950">
               {t.sections.experience}
             </h2>
-            <div className="mt-2 space-y-2.5">
+            <div className="mt-1.5 space-y-2.5">
               {experiences.map((exp) => (
-                <div key={`${exp.company}-${exp.role}-${exp.period}`}>
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <h3 className="text-[12px] font-bold text-zinc-950">
+                <div
+                  key={`${exp.company}-${exp.role}-${exp.period}`}
+                  className="cv-item"
+                >
+                  <div className="flex items-baseline justify-between gap-x-4">
+                    <h3 className="text-[10.5px] font-bold text-zinc-950">
                       {lang === "en" ? exp.role : exp.roleId}
                     </h3>
-                    <span className="text-[11px] font-medium text-zinc-700">
+                    <span className="shrink-0 text-[9.5px] font-medium text-zinc-700">
                       {lang === "en" ? exp.period : exp.periodId}
                     </span>
                   </div>
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 text-[11px] text-zinc-700">
+                  <div className="flex items-baseline justify-between gap-x-4 text-[9.5px] text-zinc-700">
                     <span>
                       {exp.company} — {lang === "en" ? exp.type : exp.typeId}
                     </span>
-                    <span>{lang === "en" ? exp.location : exp.locationId}</span>
+                    <span className="shrink-0">
+                      {lang === "en" ? exp.location : exp.locationId}
+                    </span>
                   </div>
-                  <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[11px] leading-[1.4] text-zinc-800">
+                  <ul className="mt-0.5 list-disc space-y-0.5 pl-4 text-[9.5px] leading-[1.34] text-zinc-800">
                     {(lang === "en" ? exp.bullets : exp.bulletsId).map(
                       (bullet) => (
                         <li key={bullet}>{bullet}</li>
@@ -219,14 +215,17 @@ export default function CvClient() {
           </section>
 
           {/* SELECTED PROJECTS */}
-          <section className="mt-4">
-            <h2 className="border-b border-zinc-400 pb-0.5 text-[11px] font-bold uppercase tracking-[0.12em] text-zinc-950">
+          <section className="cv-section mt-3.5">
+            <h2 className="border-b border-zinc-400 pb-0.5 text-[9.5px] font-bold uppercase tracking-[0.12em] text-zinc-950">
               {t.sections.projects}
             </h2>
-            <div className="mt-2 space-y-1.5">
+            <div className="mt-1.5 space-y-1.5">
               {projects.map((project) => (
-                <div key={project.name} className="text-[11px] leading-[1.4]">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                <div
+                  key={project.name}
+                  className="cv-item text-[9.5px] leading-[1.36]"
+                >
+                  <div className="flex items-baseline justify-between gap-x-3">
                     <h3 className="font-bold text-zinc-950">
                       {project.name}{" "}
                       <span className="font-normal text-zinc-600">
@@ -235,7 +234,7 @@ export default function CvClient() {
                     </h3>
                     <a
                       href={project.url}
-                      className="text-[10.5px] text-zinc-600 underline decoration-zinc-300 underline-offset-2"
+                      className="shrink-0 text-[9px] text-zinc-600 underline decoration-zinc-300 underline-offset-2"
                     >
                       {project.host}
                     </a>
@@ -254,26 +253,26 @@ export default function CvClient() {
           </section>
 
           {/* EDUCATION */}
-          <section className="mt-4">
-            <h2 className="border-b border-zinc-400 pb-0.5 text-[11px] font-bold uppercase tracking-[0.12em] text-zinc-950">
+          <section className="cv-section mt-3.5">
+            <h2 className="border-b border-zinc-400 pb-0.5 text-[9.5px] font-bold uppercase tracking-[0.12em] text-zinc-950">
               {t.sections.education}
             </h2>
-            <div className="mt-1.5 space-y-1.5">
+            <div className="mt-1.5 space-y-1">
               {educations.map((edu) => (
                 <div
                   key={edu.institution}
-                  className="flex flex-wrap items-baseline justify-between gap-x-4 text-[11px]"
+                  className="flex items-baseline justify-between gap-x-4 text-[9.5px]"
                 >
                   <div>
-                    <h3 className="font-bold text-zinc-950">
+                    <h3 className="inline font-bold text-zinc-950">
                       {edu.institution}
-                    </h3>
-                    <p className="text-zinc-800">
-                      {lang === "en" ? edu.degree : edu.degreeId} — {t.gpaLabel}:{" "}
-                      {edu.gpa}/4.00
-                    </p>
+                    </h3>{" "}
+                    <span className="text-zinc-800">
+                      — {lang === "en" ? edu.degree : edu.degreeId} ({t.gpaLabel}:{" "}
+                      {edu.gpa}/4.00)
+                    </span>
                   </div>
-                  <span className="font-medium text-zinc-700">
+                  <span className="shrink-0 font-medium text-zinc-700">
                     {lang === "en" ? edu.period : edu.periodId}
                   </span>
                 </div>
@@ -281,12 +280,33 @@ export default function CvClient() {
             </div>
           </section>
 
+          {/* AWARDS */}
+          <section className="cv-section mt-3.5">
+            <h2 className="border-b border-zinc-400 pb-0.5 text-[9.5px] font-bold uppercase tracking-[0.12em] text-zinc-950">
+              {t.sections.awards}
+            </h2>
+            <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[9.5px] leading-[1.34] text-zinc-800">
+              {awards.map((award) => (
+                <li key={award.title}>
+                  <span className="font-bold text-zinc-950">
+                    {lang === "en" ? award.title : award.titleId}
+                  </span>{" "}
+                  — {lang === "en" ? award.issuer : award.issuerId} (
+                  {lang === "en" ? award.date : award.dateId}).{" "}
+                  <span className="text-zinc-700">
+                    {lang === "en" ? award.detail : award.detailId}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
           {/* SKILLS & LANGUAGES */}
-          <section className="mt-4">
-            <h2 className="border-b border-zinc-400 pb-0.5 text-[11px] font-bold uppercase tracking-[0.12em] text-zinc-950">
+          <section className="cv-section mt-3.5">
+            <h2 className="border-b border-zinc-400 pb-0.5 text-[9.5px] font-bold uppercase tracking-[0.12em] text-zinc-950">
               {t.sections.skills}
             </h2>
-            <div className="mt-1.5 space-y-0.5 text-[11px] leading-[1.45] text-zinc-800">
+            <div className="mt-1 space-y-0.5 text-[9.5px] leading-[1.38] text-zinc-800">
               {skills.map((group) => (
                 <p key={group.category}>
                   <span className="font-bold text-zinc-950">
