@@ -155,6 +155,17 @@ export const skills: SkillGroup[] = [
     categoryId: "Tools & Infrastruktur",
     items: ["Docker", "Linux", "Git", "MinIO", "Grafana", "Filament"],
   },
+  {
+    category: "AI & Automation",
+    categoryId: "AI & Otomatisasi",
+    items: [
+      "LLM API Integration",
+      "Prompt Engineering",
+      "RAG",
+      "AI Workflow Automation",
+      "AI-Assisted Development",
+    ],
+  },
 ];
 
 export const projects: ProjectItem[] = [
