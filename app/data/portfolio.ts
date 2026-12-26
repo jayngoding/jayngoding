@@ -1,0 +1,318 @@
+export interface Profile {
+  name: string;
+  username: string;
+  role: string;
+  siteUrl: string;
+  location: string;
+  timezone: string;
+  workPreference: string;
+  email: string;
+  whatsapp: string;
+  whatsappDisplay: string;
+  github: string;
+  githubHandle: string;
+  linkedin: string;
+  linkedinHandle: string;
+  languages: string;
+  languagesId: string;
+}
+
+export interface HighlightItem {
+  value: string;
+  label: string;
+}
+
+export interface SkillGroup {
+  category: string;
+  categoryId: string;
+  items: string[];
+}
+
+export interface ProjectItem {
+  name: string;
+  category: string;
+  categoryId: string;
+  url: string;
+  host: string;
+  description: string;
+  descriptionId: string;
+  stack: string[];
+}
+
+export interface ExperienceItem {
+  role: string;
+  roleId: string;
+  company: string;
+  type: string;
+  typeId: string;
+  location: string;
+  locationId: string;
+  period: string;
+  periodId: string;
+  bullets: string[];
+  bulletsId: string[];
+  stack: string[];
+}
+
+export interface EducationItem {
+  institution: string;
+  degree: string;
+  degreeId: string;
+  period: string;
+  periodId: string;
+  gpa: string;
+}
+
+export const profile: Profile = {
+  name: "Aldi Jaya Mulyana",
+  username: "jayngoding",
+  role: "Software Engineer",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://jayngoding.com",
+  location: "South Jakarta, Indonesia",
+  timezone: "UTC+7 (WIB)",
+  workPreference: "Remote · Hybrid · Full-time",
+  email: "aldijaya280902@gmail.com",
+  whatsapp: "https://wa.me/6287826753532",
+  whatsappDisplay: "+62 878-2675-3532",
+  github: "https://github.com/jayngoding",
+  githubHandle: "github.com/jayngoding",
+  linkedin: "https://www.linkedin.com/in/mulyonoui/",
+  linkedinHandle: "linkedin.com/in/mulyonoui",
+  languages: "Indonesian (Native), English (Working Proficiency)",
+  languagesId: "Bahasa Indonesia (Aktif/Utama), Bahasa Inggris (Profesional)",
+};
+
+export const highlights: HighlightItem[] = [
+  { value: "3+ yrs", label: "Software development" },
+  { value: "6 live", label: "Production systems" },
+  { value: "Go · Laravel", label: "Core backend stack" },
+  { value: "4.00 / 4.00", label: "GPA (B.S. & A.S.)" },
+];
+
+export const skills: SkillGroup[] = [
+  {
+    category: "Languages & Backend",
+    categoryId: "Bahasa & Backend",
+    items: [
+      "Go",
+      "Rust",
+      "PHP",
+      "Laravel",
+      "Node.js",
+      "Express.js",
+      "CodeIgniter 4",
+      "REST API",
+    ],
+  },
+  {
+    category: "Databases & Messaging",
+    categoryId: "Database & Messaging",
+    items: [
+      "PostgreSQL",
+      "MySQL",
+      "Oracle DB",
+      "Redis",
+      "Kafka",
+      "Prisma",
+      "MongoDB",
+    ],
+  },
+  {
+    category: "Frontend",
+    categoryId: "Frontend",
+    items: [
+      "Next.js",
+      "React",
+      "Svelte",
+      "Vue.js",
+      "TypeScript",
+      "JavaScript",
+      "Tailwind CSS",
+      "Bootstrap",
+    ],
+  },
+  {
+    category: "Tools & Infrastructure",
+    categoryId: "Tools & Infrastruktur",
+    items: ["Docker", "Linux", "Git", "MinIO", "Grafana", "Filament"],
+  },
+];
+
+export const projects: ProjectItem[] = [
+  {
+    name: "Telkomsel DigiPort",
+    category: "Enterprise · Telecom",
+    categoryId: "Enterprise · Telekomunikasi",
+    url: "https://dashboard.digiport.telkomsel.com/",
+    host: "dashboard.digiport.telkomsel.com",
+    description:
+      "Digital partnership portal used by Telkomsel vendors and enterprise partners for onboarding and cooperation workflows.",
+    descriptionId:
+      "Portal kemitraan digital (DigiPort) untuk vendor dan mitra enterprise Telkomsel dalam proses onboarding dan kerja sama.",
+    stack: ["Next.js", "TypeScript", "REST API"],
+  },
+  {
+    name: "Tokenan Payment",
+    category: "Fintech · Payment Gateway",
+    categoryId: "Fintech · Payment Gateway",
+    url: "https://tokenan.com/user/login",
+    host: "tokenan.com",
+    description:
+      "Payment gateway platform supporting merchant dashboards, transaction processing, and third-party payment integrations.",
+    descriptionId:
+      "Platform payment gateway yang menangani dashboard merchant, pemrosesan transaksi, dan integrasi pembayaran pihak ketiga.",
+    stack: ["Laravel", "PHP", "MySQL"],
+  },
+  {
+    name: "PT. Asamulia Indomanpower",
+    category: "Enterprise Operations",
+    categoryId: "Operasional Perusahaan",
+    url: "https://myasamulia.com/login",
+    host: "myasamulia.com",
+    description:
+      "Internal administration and manpower tracking portal streamlining daily operational records.",
+    descriptionId:
+      "Portal administrasi internal dan pengelolaan data tenaga kerja untuk mendukung operasional harian perusahaan.",
+    stack: ["Laravel", "Filament", "MySQL"],
+  },
+  {
+    name: "Bubur Bayi Little Meal",
+    category: "Retail · Admin System",
+    categoryId: "Retail · Sistem Admin",
+    url: "https://admin.buburbayilittlemeal.com/",
+    host: "admin.buburbayilittlemeal.com",
+    description:
+      "Back-office dashboard for daily order processing, catalog management, and sales reporting.",
+    descriptionId:
+      "Dashboard back-office untuk pengelolaan pesanan harian, manajemen produk, dan laporan penjualan.",
+    stack: ["Laravel", "PHP", "Bootstrap", "MySQL"],
+  },
+  {
+    name: "PT. Reang Noto Bersama",
+    category: "Internal System",
+    categoryId: "Sistem Internal",
+    url: "https://my-rnb.com/admin/login",
+    host: "my-rnb.com",
+    description:
+      "Corporate administration system built to centralize internal workflows and operational data.",
+    descriptionId:
+      "Sistem administrasi perusahaan untuk memusatkan alur kerja internal dan data operasional.",
+    stack: ["Laravel", "Filament", "MySQL"],
+  },
+  {
+    name: "Attendify",
+    category: "SaaS · HRIS",
+    categoryId: "SaaS · HRIS",
+    url: "https://attendify.id/",
+    host: "attendify.id",
+    description:
+      "Online attendance, project logging, and employee work monitoring platform for companies.",
+    descriptionId:
+      "Platform absensi online, pencatatan proyek, dan pemantauan kerja karyawan untuk perusahaan.",
+    stack: ["CodeIgniter 4", "PHP", "Bootstrap", "MySQL"],
+  },
+];
+
+export const experiences: ExperienceItem[] = [
+  {
+    role: "IT Application Development",
+    roleId: "IT Application Development",
+    company: "PT. Klik Digital Sinergi",
+    type: "Contract · Hybrid",
+    typeId: "Kontrak · Hybrid",
+    location: "South Jakarta, Indonesia",
+    locationId: "Jakarta Selatan, Indonesia",
+    period: "Jan 2025 – Present",
+    periodId: "Jan 2025 – Saat ini",
+    bullets: [
+      "Develop and maintain enterprise backend services and internal web applications using Go and Laravel.",
+      "Design RESTful APIs and handle system integration with relational databases for corporate clients.",
+      "Collaborate with cross-functional teams to deliver features across digital transformation projects.",
+    ],
+    bulletsId: [
+      "Mengembangkan dan memelihara layanan backend enterprise serta aplikasi web internal menggunakan Go dan Laravel.",
+      "Merancang RESTful API dan integrasi sistem dengan database relasional untuk kebutuhan klien korporat.",
+      "Berkolaborasi dengan tim lintas fungsi dalam pengembangan proyek transformasi digital.",
+    ],
+    stack: ["Go", "Laravel", "REST API", "Enterprise Systems"],
+  },
+  {
+    role: "Back End Developer",
+    roleId: "Back End Developer",
+    company: "PT. Klik Digital Sinergi",
+    type: "Freelance · Remote",
+    typeId: "Freelance · Remote",
+    location: "South Jakarta, Indonesia",
+    locationId: "Jakarta Selatan, Indonesia",
+    period: "Sep 2024 – Dec 2024",
+    periodId: "Sep 2024 – Des 2024",
+    bullets: [
+      "Built backend APIs and structured PostgreSQL schemas supporting client-facing web applications.",
+      "Implemented third-party service integrations and optimized query behavior for operational workflows.",
+    ],
+    bulletsId: [
+      "Membangun API backend dan skema database PostgreSQL untuk aplikasi web klien.",
+      "Mengimplementasikan integrasi layanan pihak ketiga serta optimasi query untuk alur operasional.",
+    ],
+    stack: ["Laravel", "PostgreSQL"],
+  },
+  {
+    role: "Full Stack Developer",
+    roleId: "Full Stack Developer",
+    company: "PT Satu Sistem Integrasi",
+    type: "Freelance · Remote",
+    typeId: "Freelance · Remote",
+    location: "South Jakarta, Indonesia",
+    locationId: "Jakarta Selatan, Indonesia",
+    period: "Jan 2024 – Dec 2024",
+    periodId: "Jan 2024 – Des 2024",
+    bullets: [
+      "Delivered end-to-end web applications covering frontend views, backend APIs, and database design.",
+      "Integrated external APIs and payment workflows using Laravel and Express.js.",
+    ],
+    bulletsId: [
+      "Mengerjakan aplikasi web end-to-end mulai dari antarmuka frontend, API backend, hingga perancangan database.",
+      "Mengintegrasikan API eksternal dan alur pembayaran menggunakan Laravel dan Express.js.",
+    ],
+    stack: ["Laravel", "Express.js"],
+  },
+  {
+    role: "Full Stack Developer",
+    roleId: "Full Stack Developer",
+    company: "PT Baracipta Esa Engineering",
+    type: "Internship · On-site",
+    typeId: "Magang · On-site",
+    location: "Yogyakarta, Indonesia",
+    locationId: "Yogyakarta, Indonesia",
+    period: "Aug 2023 – Dec 2023",
+    periodId: "Agu 2023 – Des 2023",
+    bullets: [
+      "Built and maintained web-based internal and client applications using CodeIgniter and MySQL.",
+      "Assisted with bug fixing, database updates, and feature enhancements during production support.",
+    ],
+    bulletsId: [
+      "Membangun dan memelihara aplikasi web internal serta klien menggunakan CodeIgniter dan MySQL.",
+      "Membantu perbaikan bug, pembaruan database, dan penambahan fitur pada tahap dukungan produksi.",
+    ],
+    stack: ["CodeIgniter", "MySQL"],
+  },
+];
+
+export const educations: EducationItem[] = [
+  {
+    institution: "Universitas Nusa Mandiri",
+    degree: "Bachelor's Degree, Information Systems",
+    degreeId: "S1 Sistem Informasi",
+    period: "Mar 2025 – Feb 2026",
+    periodId: "Mar 2025 – Feb 2026",
+    gpa: "4.00",
+  },
+  {
+    institution: "Universitas Bina Sarana Informatika",
+    degree: "Associate's Degree, Information Systems",
+    degreeId: "D3 Sistem Informasi",
+    period: "Sep 2021 – Aug 2024",
+    periodId: "Sep 2021 – Agu 2024",
+    gpa: "4.00",
+  },
+];
