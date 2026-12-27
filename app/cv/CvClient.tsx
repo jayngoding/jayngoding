@@ -29,7 +29,7 @@ const copy = {
       languages: "Languages",
     },
     summaryText:
-      "Software Engineer focused on backend systems, REST APIs, and full-stack web applications using Go, Rust, Laravel, Node.js, Next.js, Svelte, Vue.js, TypeScript, PostgreSQL, Oracle DB, and Kafka. Experienced delivering enterprise portals, payment gateways, and internal operations platforms. Open to remote, hybrid, and full-time roles.",
+      "Backend-focused Software Engineer (3+ years experience) who delivered 9 live enterprise portals, payment gateways, and operational systems—cutting API response times by ~30% and query latency by ~65% for corporate clients. Experienced with Go, Rust, Laravel, Next.js, PostgreSQL, Oracle DB, and Kafka. Open to remote, hybrid, and full-time roles.",
     techLabel: "Technologies:",
     stackLabel: "Stack:",
     gpaLabel: "GPA",
@@ -52,7 +52,7 @@ const copy = {
       languages: "Bahasa",
     },
     summaryText:
-      "Software Engineer yang berfokus pada pengembangan backend, REST API, dan aplikasi web full-stack menggunakan Go, Rust, Laravel, Node.js, Next.js, Svelte, Vue.js, TypeScript, PostgreSQL, Oracle DB, dan Kafka. Berpengalaman mengerjakan portal enterprise, payment gateway, dan sistem operasional perusahaan. Terbuka untuk posisi remote, hybrid, maupun full-time.",
+      "Software Engineer berfokus backend (pengalaman 3+ tahun) yang telah merilis 9 portal enterprise, payment gateway, dan sistem operasional aktif—memangkas waktu respons API hingga ~30% dan latensi query hingga ~65% untuk klien korporat. Terampil dengan Go, Rust, Laravel, Next.js, PostgreSQL, Oracle DB, dan Kafka. Terbuka untuk posisi remote, hybrid, dan full-time.",
     techLabel: "Teknologi:",
     stackLabel: "Stack:",
     gpaLabel: "IPK",
