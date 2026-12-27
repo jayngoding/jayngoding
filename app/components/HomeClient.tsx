@@ -199,7 +199,7 @@ export default function HomeClient() {
         </section>
 
         {/* SELECTED WORK */}
-        <section id="work" className="pt-8">
+        <section id="work" className="scroll-mt-20 pt-8">
           <div className="mb-6 flex items-baseline justify-between gap-4">
             <div>
               <h2 className="text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
@@ -264,7 +264,7 @@ export default function HomeClient() {
         {/* EXPERIENCE */}
         <section
           id="experience"
-          className="mt-20 border-t border-zinc-200 pt-14 dark:border-zinc-800"
+          className="mt-20 scroll-mt-20 border-t border-zinc-200 pt-14 dark:border-zinc-800"
         >
           <div className="grid gap-10 lg:grid-cols-[220px_1fr] lg:gap-12">
             <div>
@@ -356,7 +356,7 @@ export default function HomeClient() {
         {/* AWARDS & PRESS */}
         <section
           id="awards"
-          className="mt-16 border-t border-zinc-200 pt-14 dark:border-zinc-800"
+          className="mt-16 scroll-mt-20 border-t border-zinc-200 pt-14 dark:border-zinc-800"
         >
           <div className="grid gap-10 lg:grid-cols-[220px_1fr] lg:gap-12">
             <div>
@@ -435,7 +435,7 @@ export default function HomeClient() {
         {/* SKILLS */}
         <section
           id="stack"
-          className="mt-16 border-t border-zinc-200 pt-14 dark:border-zinc-800"
+          className="mt-16 scroll-mt-20 border-t border-zinc-200 pt-14 dark:border-zinc-800"
         >
           <div className="grid gap-10 lg:grid-cols-[220px_1fr] lg:gap-12">
             <div>
@@ -451,13 +451,20 @@ export default function HomeClient() {
               {skills.map((group) => (
                 <div
                   key={group.category}
-                  className="grid gap-1 py-4 sm:grid-cols-[180px_1fr] sm:gap-6"
+                  className="grid gap-2 py-4 sm:grid-cols-[180px_1fr] sm:items-center sm:gap-6"
                 >
                   <dt className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
                     {lang === "en" ? group.category : group.categoryId}
                   </dt>
-                  <dd className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-                    {group.items.join(", ")}
+                  <dd className="flex flex-wrap gap-1.5">
+                    {group.items.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11.5px] text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                      >
+                        {item}
+                      </span>
+                    ))}
                   </dd>
                 </div>
               ))}
@@ -468,7 +475,7 @@ export default function HomeClient() {
         {/* CONTACT */}
         <section
           id="contact"
-          className="mt-16 border-t border-zinc-200 pt-14 dark:border-zinc-800"
+          className="mt-16 scroll-mt-20 border-t border-zinc-200 pt-14 dark:border-zinc-800"
         >
           <div className="flex flex-col justify-between gap-6 rounded-lg border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/40 sm:flex-row sm:items-center sm:p-8">
             <div>

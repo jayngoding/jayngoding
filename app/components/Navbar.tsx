@@ -85,9 +85,10 @@ export default function Navbar() {
 
           <Link
             href="/cv"
-            className="hidden items-center rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-900 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 sm:inline-flex"
+            className="inline-flex items-center rounded-md border border-zinc-300 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-900 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 sm:px-3"
           >
-            {t.cv}
+            <span className="hidden sm:inline">{t.cv}</span>
+            <span className="sm:hidden">CV</span>
           </Link>
 
           <LanguageToggle />
