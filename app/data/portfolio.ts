@@ -87,7 +87,7 @@ export const profile: Profile = {
   username: "jayngoding",
   role: "Software Engineer",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://jayngoding.vercel.app",
-  location: "South Jakarta, Indonesia",
+  location: "Tasikmalaya, Indonesia",
   timezone: "UTC+7 (WIB)",
   workPreference: "Remote · Hybrid · Full-time",
   email: "aldijaya280902@gmail.com",
@@ -95,8 +95,8 @@ export const profile: Profile = {
   whatsappDisplay: "+62 878-2675-3532",
   github: "https://github.com/jayngoding",
   githubHandle: "github.com/jayngoding",
-  linkedin: "https://www.linkedin.com/in/mulyonoui/",
-  linkedinHandle: "linkedin.com/in/mulyonoui",
+  linkedin: "https://www.linkedin.com/in/jayngoding",
+  linkedinHandle: "linkedin.com/in/jayngoding",
   languages: "Indonesian (Native), English (Working Proficiency)",
   languagesId: "Bahasa Indonesia (Aktif/Utama), Bahasa Inggris (Profesional)",
 };
@@ -188,9 +188,9 @@ export const projects: ProjectItem[] = [
     stack: ["Laravel", "PHP", "MySQL"],
   },
   {
-    name: "PT. Asamulia Indomanpower",
-    category: "Enterprise Operations",
-    categoryId: "Operasional Perusahaan",
+    name: "PT Asamulia Indomanpower",
+    category: "Enterprise · Operations",
+    categoryId: "Enterprise · Operasional",
     url: "https://myasamulia.com/login",
     host: "myasamulia.com",
     description:
@@ -212,7 +212,7 @@ export const projects: ProjectItem[] = [
     stack: ["Laravel", "PHP", "Bootstrap", "MySQL"],
   },
   {
-    name: "PT. Reang Noto Bersama",
+    name: "PT Reang Noto Bersama",
     category: "Internal System",
     categoryId: "Sistem Internal",
     url: "https://my-rnb.com/admin/login",
@@ -266,9 +266,9 @@ export const projects: ProjectItem[] = [
     url: "https://ajllogistik.com/",
     host: "ajllogistik.com",
     description:
-      "Corporate logistics platform for PT. AJL Logistik Indonesia covering supply chain, cargo services, WMS warehousing, and live TMS tracking.",
+      "Corporate logistics platform for PT AJL Logistik Indonesia covering supply chain, cargo services, WMS warehousing, and live TMS tracking.",
     descriptionId:
-      "Platform logistik PT. AJL Logistik Indonesia yang mencakup layanan rantai pasok, pengiriman kargo, pergudangan WMS, dan pelacakan TMS live.",
+      "Platform logistik PT AJL Logistik Indonesia yang mencakup layanan rantai pasok, pengiriman kargo, pergudangan WMS, dan pelacakan TMS secara langsung.",
     stack: ["Web Platform", "REST API", "TMS Integration"],
   },
 ];
@@ -277,7 +277,7 @@ export const experiences: ExperienceItem[] = [
   {
     role: "IT Application Development",
     roleId: "IT Application Development",
-    company: "PT. Klik Digital Sinergi",
+    company: "PT Klik Digital Sinergi",
     type: "Contract · Hybrid",
     typeId: "Kontrak · Hybrid",
     location: "South Jakarta, Indonesia",
@@ -299,7 +299,7 @@ export const experiences: ExperienceItem[] = [
   {
     role: "Back End Developer",
     roleId: "Back End Developer",
-    company: "PT. Klik Digital Sinergi",
+    company: "PT Klik Digital Sinergi",
     type: "Freelance · Remote",
     typeId: "Freelance · Remote",
     location: "South Jakarta, Indonesia",
@@ -331,7 +331,7 @@ export const experiences: ExperienceItem[] = [
       "Integrated third-party payment gateway and external APIs using Laravel and Express.js, improving automated transaction processing reliability by ~15%.",
     ],
     bulletsId: [
-      "Menyelesaikan 4+ aplikasi web end-to-end mulai dari UI, API, hingga deployment database untuk klien UMKM dan enterprise, mempercepat waktu rilis hingga ~25%.",
+      "Menyelesaikan 4+ aplikasi web end-to-end mulai dari UI, API, hingga deployment MySQL/PostgreSQL untuk klien UMKM dan enterprise, mempercepat waktu rilis hingga ~25%.",
       "Mengintegrasikan payment gateway pihak ketiga dan API eksternal dengan Laravel dan Express.js, meningkatkan keandalan pemrosesan transaksi otomatis hingga ~15%.",
     ],
     stack: ["Laravel", "Express.js"],
@@ -379,30 +379,30 @@ export const educations: EducationItem[] = [
 
 export const awards: AwardItem[] = [
   {
-    title: "Best Graduate (Wisudawan Terbaik)",
+    title: "Best Graduate",
     titleId: "Wisudawan Terbaik",
     issuer: "Universitas Bina Sarana Informatika",
     issuerId: "Universitas Bina Sarana Informatika",
     date: "Dec 2024",
     dateId: "Des 2024",
     detail:
-      "18th Graduation Ceremony · D3 Information Systems, Tasikmalaya Campus (GPA 4.00/4.00).",
+      "18th Graduation · Information Systems (A.S.), Tasikmalaya (GPA 4.00/4.00).",
     detailId:
-      "Wisuda ke-18 · Program Studi Sistem Informasi (D3), Kampus Kota Tasikmalaya (IPK 4.00/4.00).",
+      "Wisuda ke-18 · Sistem Informasi (D3), Kampus Tasikmalaya (IPK 4.00/4.00).",
     url: "https://news.bsi.ac.id/berita/aldi-jaya-mulyana-wisudawan-ubsi-yang-sukses-jadi-fullstack-developer-dan-koordinator-kampus-mengajar/",
     source: "BSI News",
   },
   {
-    title: "Best Performance Mentee — Magang Merdeka",
-    titleId: "Best Performance Mentee — Magang Merdeka",
+    title: "Best Performance Mentee",
+    titleId: "Best Performance Mentee",
     issuer: "Kampus Merdeka (MSIB)",
     issuerId: "Kampus Merdeka (MSIB)",
     date: "2024",
     dateId: "2024",
     detail:
-      "Recognized for performance during the independent internship program, covered by Republika.",
+      "Kampus Merdeka internship at PT Baracipta Esa Engineering, featured by Republika.",
     detailId:
-      "Penghargaan atas kinerja terbaik selama program Magang Merdeka, diliput oleh Republika.",
+      "Program Magang Merdeka di PT Baracipta Esa Engineering, diliput oleh Republika.",
     url: "https://news.republika.co.id/berita/s7umrx423/mahasiswa-universitas-bsi-raih-penghargaan-best-performance-mentee-magang-merdeka",
     source: "Republika",
   },
@@ -417,7 +417,7 @@ export const press: PressItem[] = [
   },
   {
     title:
-      "Mahasiswa Universitas BSI Raih Penghargaan Best Performance Mentee Magang Merdeka",
+      "Mahasiswa Universitas BSI Raih Penghargaan Best Performance Mentee Magang Merdeka di PT Baracipta Esa Engineering",
     publication: "Republika",
     url: "https://news.republika.co.id/berita/s7umrx423/mahasiswa-universitas-bsi-raih-penghargaan-best-performance-mentee-magang-merdeka",
   },

@@ -60,14 +60,15 @@ a {
 /* Clean A4 ATS print styles */
 @page {
   size: A4;
-  margin: 10mm 13mm;
+  margin: 12.7mm 14mm;
 }
 
 .cv-sheet {
   width: 210mm;
   min-height: 297mm;
-  padding: 10mm 13mm;
+  padding: 12.7mm 14mm;
   position: relative;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 @media screen {
@@ -77,7 +78,7 @@ a {
     left: 0;
     right: 0;
     top: 297mm;
-    border-top: 1px dashed rgba(24, 24, 27, 0.2);
+    border-top: 1px dashed rgba(24, 24, 27, 0.25);
     pointer-events: none;
   }
 }
@@ -103,7 +104,11 @@ a {
     background: #ffffff !important;
   }
 
-  .cv-section,
+  .cv-section h2 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
   .cv-item {
     break-inside: avoid;
     page-break-inside: avoid;

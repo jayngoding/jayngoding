@@ -13,9 +13,9 @@ type Lang = "en" | "id";
 
 const PAGE_W = 595.28; // A4 width in pt (210mm)
 const PAGE_H = 841.89; // A4 height in pt (297mm)
-const MARGIN_X = 32;
-const MARGIN_TOP = 24;
-const MARGIN_BOTTOM = 20;
+const MARGIN_X = 36; // 0.5 inch (1.27 cm)
+const MARGIN_TOP = 36; // 0.5 inch (1.27 cm)
+const MARGIN_BOTTOM = 42; // 0.5 inch + footer clearance
 const CONTENT_W = PAGE_W - MARGIN_X * 2;
 
 const BLACK = rgb(0.06, 0.06, 0.08);
@@ -28,7 +28,6 @@ function safe(text: string): string {
   return text
     .replaceAll("\u2013", "-")
     .replaceAll("\u2014", " - ")
-    .replaceAll("\u00b7", "|")
     .replaceAll("\u2022", "-")
     .replaceAll("\u2018", "'")
     .replaceAll("\u2019", "'")
@@ -57,6 +56,7 @@ function wrapText(text: string, font: PDFFont, size: number, maxWidth: number): 
 export async function GET(request: NextRequest) {
   const langParam = request.nextUrl.searchParams.get("lang");
   const lang: Lang = langParam === "id" ? "id" : "en";
+  const isInline = request.nextUrl.searchParams.get("inline") === "1";
 
   const doc = await PDFDocument.create();
   doc.setTitle(`${profile.name} - Curriculum Vitae (${lang.toUpperCase()})`);
@@ -94,7 +94,7 @@ export async function GET(request: NextRequest) {
     }
   };
 
-  const drawCentered = (text: string, font: PDFFont, size: number, color = DARK) => {
+  const drawCentered = (text: string, font: PDFFont, size: number, color = DARK, gap = 4) => {
     const s = safe(text);
     const w = font.widthOfTextAtSize(s, size);
     page.drawText(s, {
@@ -104,31 +104,31 @@ export async function GET(request: NextRequest) {
       font,
       color,
     });
-    y -= size + 3;
+    y -= size + gap;
   };
 
   const drawSectionHeading = (title: string) => {
-    ensureSpace(18);
-    y -= 4;
+    ensureSpace(36);
+    y -= 8;
     const s = safe(title).toUpperCase();
     page.drawText(s, {
       x: MARGIN_X,
       y,
-      size: 8.2,
+      size: 12,
       font: bold,
       color: BLACK,
     });
-    y -= 2.5;
+    y -= 4;
     page.drawLine({
       start: { x: MARGIN_X, y },
       end: { x: PAGE_W - MARGIN_X, y },
-      thickness: 0.7,
+      thickness: 0.8,
       color: RULE,
     });
-    y -= 8.5;
+    y -= 13;
   };
 
-  const drawParagraph = (text: string, size = 8.2, lineHeight = 10.6, color = DARK) => {
+  const drawParagraph = (text: string, size = 10, lineHeight = 11.5, color = DARK) => {
     const lines = wrapText(text, regular, size, CONTENT_W);
     for (const line of lines) {
       ensureSpace(lineHeight);
@@ -137,13 +137,13 @@ export async function GET(request: NextRequest) {
     }
   };
 
-  const drawBullet = (text: string, size = 8, lineHeight = 10.2) => {
-    const indent = 9;
+  const drawBullet = (text: string, size = 10, lineHeight = 11.5) => {
+    const indent = 11;
     const lines = wrapText(text, regular, size, CONTENT_W - indent);
     lines.forEach((line, idx) => {
       ensureSpace(lineHeight);
       if (idx === 0) {
-        page.drawText("-", { x: MARGIN_X + 1.5, y, size, font: bold, color: DARK });
+        page.drawText("-", { x: MARGIN_X + 2, y, size, font: bold, color: DARK });
       }
       page.drawText(line, {
         x: MARGIN_X + indent,
@@ -156,6 +156,97 @@ export async function GET(request: NextRequest) {
     });
   };
 
+  const drawLabeledLine = (label: string, value: string, size = 10, lineHeight = 11.5) => {
+    const labelText = `${safe(label)} `;
+    const labelW = bold.widthOfTextAtSize(labelText, size);
+    const words = safe(value).split(/\s+/);
+    const lines: string[] = [];
+    let current = "";
+    let firstLine = true;
+
+    for (const word of words) {
+      const maxW = firstLine ? CONTENT_W - labelW : CONTENT_W;
+      const candidate = current ? `${current} ${word}` : word;
+      if (regular.widthOfTextAtSize(candidate, size) <= maxW) {
+        current = candidate;
+      } else {
+        lines.push(current);
+        current = word;
+        firstLine = false;
+      }
+    }
+    if (current) lines.push(current);
+
+    lines.forEach((line, idx) => {
+      ensureSpace(lineHeight);
+      if (idx === 0) {
+        page.drawText(labelText, { x: MARGIN_X, y, size, font: bold, color: BLACK });
+        page.drawText(line, { x: MARGIN_X + labelW, y, size, font: regular, color: DARK });
+      } else {
+        page.drawText(line, { x: MARGIN_X, y, size, font: regular, color: DARK });
+      }
+      y -= lineHeight;
+    });
+  };
+
+  const drawBoldBullet = (
+    boldPrefix: string,
+    rest: string,
+    size = 10,
+    lineHeight = 11.5
+  ) => {
+    const indent = 11;
+    const prefixText = `${safe(boldPrefix)} `;
+    const prefixW = bold.widthOfTextAtSize(prefixText, size);
+    const words = safe(rest).split(/\s+/);
+    const lines: string[] = [];
+    let current = "";
+    let firstLine = true;
+
+    for (const word of words) {
+      const maxW = firstLine ? CONTENT_W - indent - prefixW : CONTENT_W - indent;
+      const candidate = current ? `${current} ${word}` : word;
+      if (regular.widthOfTextAtSize(candidate, size) <= maxW) {
+        current = candidate;
+      } else {
+        lines.push(current);
+        current = word;
+        firstLine = false;
+      }
+    }
+    if (current) lines.push(current);
+
+    lines.forEach((line, idx) => {
+      ensureSpace(lineHeight);
+      if (idx === 0) {
+        page.drawText("-", { x: MARGIN_X + 1.5, y, size, font: bold, color: DARK });
+        page.drawText(prefixText, {
+          x: MARGIN_X + indent,
+          y,
+          size,
+          font: bold,
+          color: BLACK,
+        });
+        page.drawText(line, {
+          x: MARGIN_X + indent + prefixW,
+          y,
+          size,
+          font: regular,
+          color: DARK,
+        });
+      } else {
+        page.drawText(line, {
+          x: MARGIN_X + indent,
+          y,
+          size,
+          font: regular,
+          color: DARK,
+        });
+      }
+      y -= lineHeight;
+    });
+  };
+
   const drawLeftRight = (
     left: string,
     right: string,
@@ -163,9 +254,10 @@ export async function GET(request: NextRequest) {
     rightFont: PDFFont,
     size: number,
     leftColor = BLACK,
-    rightColor = MUTED
+    rightColor = MUTED,
+    gap = 3.5
   ) => {
-    ensureSpace(size + 3);
+    ensureSpace(size + gap);
     const l = safe(left);
     const r = safe(right);
     const rw = rightFont.widthOfTextAtSize(r, size);
@@ -177,7 +269,7 @@ export async function GET(request: NextRequest) {
       font: rightFont,
       color: rightColor,
     });
-    y -= size + 2.5;
+    y -= size + gap;
   };
 
   const labels =
@@ -201,7 +293,7 @@ export async function GET(request: NextRequest) {
         }
       : {
           availability: "Remote / Hybrid / Full-time (WIB)",
-          location: "Jakarta Selatan, Indonesia",
+          location: profile.location,
           summary: "Ringkasan Profesional",
           summaryText:
             "Software Engineer berfokus backend (pengalaman 3+ tahun) yang telah merilis 9 portal enterprise, payment gateway, dan sistem operasional aktif - memangkas waktu respons API hingga ~30% dan latensi query hingga ~65% untuk klien korporat. Terampil dengan Go, Rust, Laravel, Next.js, PostgreSQL, Oracle DB, dan Kafka. Terbuka untuk posisi remote, hybrid, dan full-time.",
@@ -220,95 +312,159 @@ export async function GET(request: NextRequest) {
   const siteHost = profile.siteUrl.replace(/^https?:\/\//, "");
 
   // HEADER
-  drawCentered(profile.name.toUpperCase(), bold, 15, BLACK);
-  drawCentered(`${profile.role} | ${labels.availability}`, bold, 8.5, DARK);
+  drawCentered(profile.name.toUpperCase(), bold, 18, BLACK, 5);
+  drawCentered(`${profile.role} \u00b7 ${labels.availability}`, bold, 11, DARK, 4);
   drawCentered(
     `${labels.location} | ${profile.email} | ${profile.whatsappDisplay}`,
     regular,
-    7.5,
-    MUTED
+    10,
+    MUTED,
+    3.5
   );
   drawCentered(
     `${profile.linkedinHandle} | ${profile.githubHandle} | ${siteHost}`,
     regular,
-    7.5,
-    MUTED
+    10,
+    MUTED,
+    5
   );
 
-  y -= 0.5;
+  y -= 1;
   page.drawLine({
     start: { x: MARGIN_X, y },
     end: { x: PAGE_W - MARGIN_X, y },
-    thickness: 1.1,
+    thickness: 1.2,
     color: BLACK,
   });
-  y -= 4;
+  y -= 6;
 
   // SUMMARY
   drawSectionHeading(labels.summary);
-  drawParagraph(labels.summaryText, 7.6, 9.4);
+  drawParagraph(labels.summaryText, 10, 11.5);
 
   // EXPERIENCE
   drawSectionHeading(labels.experience);
   for (const exp of experiences) {
+    ensureSpace(44);
     drawLeftRight(
       lang === "en" ? exp.role : exp.roleId,
       lang === "en" ? exp.period : exp.periodId,
       bold,
       regular,
-      8.1,
+      10.5,
       BLACK,
-      DARK
+      DARK,
+      3
     );
     drawLeftRight(
-      `${exp.company} - ${lang === "en" ? exp.type : exp.typeId}`,
+      `${exp.company} \u00b7 ${lang === "en" ? exp.type : exp.typeId}`,
       lang === "en" ? exp.location : exp.locationId,
       regular,
       regular,
-      7.3,
+      10,
       MUTED,
-      MUTED
+      MUTED,
+      3.5
     );
     const bullets = lang === "en" ? exp.bullets : exp.bulletsId;
     for (const b of bullets) {
-      drawBullet(b, 7.4, 9.0);
+      drawBullet(b, 10, 11.5);
     }
-    drawBullet(`${labels.techLabel} ${exp.stack.join(", ")}`, 7.3, 8.9);
-    y -= 2;
+    drawBoldBullet(labels.techLabel, exp.stack.join(", "), 10, 11.5);
+    y -= 4.5;
   }
 
   // SELECTED PROJECTS
   drawSectionHeading(labels.projects);
   for (const project of projects) {
     const title = `${project.name} (${lang === "en" ? project.category : project.categoryId})`;
-    drawLeftRight(title, project.host, bold, regular, 7.6, BLACK, MUTED);
     const desc = lang === "en" ? project.description : project.descriptionId;
-    drawParagraph(`${desc} ${labels.stackLabel} ${project.stack.join(", ")}.`, 7.3, 8.7, DARK);
-    y -= 1.2;
+    const descFull = `${desc} ${labels.stackLabel} ${project.stack.join(", ")}.`;
+    const descLines = wrapText(descFull, regular, 10, CONTENT_W);
+    ensureSpace(14 + descLines.length * 11.5);
+    drawLeftRight(title, project.host, bold, regular, 10.5, BLACK, MUTED, 3);
+    for (const line of descLines) {
+      page.drawText(line, { x: MARGIN_X, y, size: 10, font: regular, color: DARK });
+      y -= 11.5;
+    }
+    y -= 4;
   }
 
   // EDUCATION
   drawSectionHeading(labels.education);
   for (const edu of educations) {
-    const left = `${edu.institution} - ${lang === "en" ? edu.degree : edu.degreeId} (${labels.gpaLabel}: ${edu.gpa}/4.00)`;
-    drawLeftRight(left, lang === "en" ? edu.period : edu.periodId, bold, regular, 7.6, BLACK, DARK);
-    y -= 0.5;
+    ensureSpace(26);
+    drawLeftRight(
+      edu.institution,
+      lang === "en" ? edu.period : edu.periodId,
+      bold,
+      regular,
+      10.5,
+      BLACK,
+      DARK,
+      3
+    );
+    drawParagraph(
+      `${lang === "en" ? edu.degree : edu.degreeId} (${labels.gpaLabel}: ${edu.gpa}/4.00)`,
+      10,
+      11.5,
+      DARK
+    );
+    y -= 2.5;
   }
 
   // AWARDS
   drawSectionHeading(labels.awards);
   for (const award of awards) {
-    const line = `${lang === "en" ? award.title : award.titleId} - ${lang === "en" ? award.issuer : award.issuerId} (${lang === "en" ? award.date : award.dateId}). ${lang === "en" ? award.detail : award.detailId}`;
-    drawBullet(line, 7.4, 9.0);
+    ensureSpace(24);
+    const title = lang === "en" ? award.title : award.titleId;
+    const issuer = lang === "en" ? award.issuer : award.issuerId;
+    const date = lang === "en" ? award.date : award.dateId;
+    const detail = lang === "en" ? award.detail : award.detailId;
+    drawBoldBullet(title, ` - ${issuer} (${date}). ${detail}`, 10, 11.5);
+    y -= 2;
   }
 
   // SKILLS & LANGUAGES
   drawSectionHeading(labels.skills);
   for (const group of skills) {
     const label = lang === "en" ? group.category : group.categoryId;
-    drawParagraph(`${label}: ${group.items.join(", ")}`, 7.4, 9.1, DARK);
+    drawLabeledLine(`${label}:`, group.items.join(", "), 10, 11.5);
   }
-  drawParagraph(`${labels.languages}: ${labels.languagesValue}`, 7.4, 9.1, DARK);
+  drawLabeledLine(`${labels.languages}:`, labels.languagesValue, 10, 11.5);
+
+  // PAGE FOOTER / SEPARATOR ON EACH PAGE
+  const allPages = doc.getPages();
+  const totalPages = allPages.length;
+  allPages.forEach((p, idx) => {
+    const footerY = 20;
+    p.drawLine({
+      start: { x: MARGIN_X, y: footerY + 10 },
+      end: { x: PAGE_W - MARGIN_X, y: footerY + 10 },
+      thickness: 0.5,
+      color: RULE,
+    });
+    const leftText = safe(`${profile.name} \u00b7 Curriculum Vitae`);
+    const rightText =
+      lang === "en"
+        ? `Page ${idx + 1} of ${totalPages}`
+        : `Halaman ${idx + 1} dari ${totalPages}`;
+    const rw = regular.widthOfTextAtSize(rightText, 8.5);
+    p.drawText(leftText, {
+      x: MARGIN_X,
+      y: footerY,
+      size: 8.5,
+      font: regular,
+      color: MUTED,
+    });
+    p.drawText(rightText, {
+      x: PAGE_W - MARGIN_X - rw,
+      y: footerY,
+      size: 8.5,
+      font: regular,
+      color: MUTED,
+    });
+  });
 
   const bytes = await doc.save();
   const filename = `Aldi-Jaya-Mulyana-CV-${lang.toUpperCase()}.pdf`;
@@ -317,7 +473,7 @@ export async function GET(request: NextRequest) {
     status: 200,
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="${filename}"`,
+      "Content-Disposition": `${isInline ? "inline" : "attachment"}; filename="${filename}"`,
       "Cache-Control": "no-store",
     },
   });
